@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sha8al - للصناعة الذكية</title>
+    <style>
+        :root {
+            --primary: #208C8D;
+            --secondary: #5FB85F;
+            --dark: #1a1a1a;
+            --light: #f5f5f5;
+            --accent: #2a6f8f;
+            --text-primary: #333;
+            --text-secondary: #666;
+            --success: #5FB85F;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: #fff;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            width: 180px;
+            height: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .cta-btn {
+            background: var(--primary);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--accent);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 4rem 2rem;
+            text-align: right;
+            border-bottom: 3px solid var(--primary);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+
+        .btn {
+            padding: 0.9rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(32, 140, 141, 0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-image {
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Promises Section */
+        .promises {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: right;
+        }
+
+        .promises-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .promises h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .promises-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .promise-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .promise-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .promise-card p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        /* Features Section */
+        .features {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .features-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+
+        .section-title .highlight {
+            color: var(--primary);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-right: 4px solid var(--secondary);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Why Choose Us */
+        .why-us {
+            background: linear-gradient(135deg, #f0f8f9 0%, #ffffff 100%);
+            padding: 4rem 2rem;
+        }
+
+        .why-us-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .benefit-item {
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            border-right: 4px solid var(--primary);
+        }
+
+        .benefit-item h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .benefit-item ul {
+            list-style: none;
+            color: var(--text-secondary);
+        }
+
+        .benefit-item li {
+            padding: 0.5rem 0;
+            padding-right: 1rem;
+        }
+
+        .benefit-item li:before {
+            content: "✓ ";
+            color: var(--success);
+            font-weight: bold;
+            margin-left: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            padding: 4rem 2rem;
+            text-align: right;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info h3 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: var(--light);
+            border-radius: 5px;
+            border-right: 3px solid var(--primary);
+        }
+
+        .contact-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 5px rgba(32, 140, 141, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #20ba58;
+            transform: scale(1.1);
+            box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-text h1 {
+                font-size: 1.8rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+                flex-direction: column;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 1.5rem;
+            }
+
+            .promise-card h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <img src="Gemini_Generated_Image_c7yrjyc7yrjyc7yr.png" alt="Sha8al Logo" class="logo">
+            <ul class="nav-links">
+                <li><a href="#features">الميزات</a></li>
+                <li><a href="#why-us">لماذا نحن</a></li>
+                <li><a href="#contact">التواصل</a></li>
+                <li><a href="#contact" class="cta-btn">احصل على عرض</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-image">
+                <img src="Gemini_Generated_Image_c0o06xc0o06xc0o0.png" alt="Sha8al" style="max-width: 300px;">
+            </div>
+            <div class="hero-text">
+                <h1>حوّل مصنعك لمصنع ذكي</h1>
+                <p>نظام ذكي لتحويل الماكينات القديمة لأصول ذكية، استفد من تكنولوجيا الذكاء الاصطناعي بدون دفع أرقام خيالية </p>
+                <p style="font-size: 0.95rem; color: var(--text-secondary); margin-top: 1rem;"><strong>المستقبل كله "داتا".. ولازم مكنك يواكب ده</strong></p>
+                <div class="hero-cta">
+                    <a href="#contact" class="btn btn-primary">تواصل معنا الآن</a>
+                    <a href="#features" class="btn btn-secondary">اعرف المزيد</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promises Section -->
+    <section class="promises">
+        <div class="promises-container">
+            <h2>وعودنا لك</h2>
+            <div class="promises-grid">
+                <div class="promise-card">
+                    <h3>0%</h3>
+                    <p>احتياج لشراء مكن جديد</p>
+                </div>
+                <div class="promise-card">
+                    <h3>100%</h3>
+                    <p>رؤية لحظية لما يحصل في المصنع</p>
+                </div>
+                <div class="promise-card">
+                    <h3>30-50%</h3>
+                    <p>توفير في وقت الأعطال غير المتوقعة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="features-container">
+            <h2 class="section-title">كيف نغيّر طريقة <span class="highlight">عملك</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>اكشف الأعطال قبل حدوثها</h3>
+                    <p>النظام يعرف السبب الأصلي لأي عطل ميكانيكي أو نقص في الخامات، وينبهك فوراً قبل فقدان الإنتاج</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚙️</div>
+                    <h3>حسّن أداء خطوط الإنتاج</h3>
+                    <p>مراقبة صحة المكنة (اهتزاز، حرارة، كهرباء) تطيل عمر أجهزتك بنسبة 20-40%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⏱️</div>
+                    <h3>قلل وقت العطلة بشكل كبير</h3>
+                    <p>الصيانة المعتمدة على الحالة الفعلية تقلل الأعطال المفاجئة بنسبة 30-50%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>زد إنتاجك</h3>
+                    <p>إلغاء الوقفات الصغيرة وتحسين الكفاءة يزيد الإنتاجية بمعدل 15-25%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>تتبع آلي بالتفصيل</h3>
+                    <p>الحساسات تضمن العد الصحيح، معدل تشغيل المكن، وزمن الدورة بدقة 100%</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>ربط كامل مع أنظمتك</h3>
+                    <p>ربط البيانات مع أنظمة ERP المختلفة لتخطيط أوتوماتيكي وتتبع منتجات دقيق</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-us" id="why-us">
+        <div class="why-us-container">
+            <h2 class="section-title">لماذا <span class="highlight">نحن</span></h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h3>1. هندسة الأوفلاين أولاً</h3>
+                    <p>أجهزتنا تخزن البيانات عند انقطاع النت، وتضمن عدم فقدان أي بيانات وتواصل الإنتاج بدون توقف</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>2. عائد سريع على الاستثمار</h3>
+                    <ul>
+                        <li>تقليل الأعطال: 30-50%</li>
+                        <li>تقليل مصاريف الصيانة: 20-30%</li>
+                        <li>تقليل نسبة العيوب: 35%</li>
+                        <li>توفير الطاقة: 20%</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h3>3. شريك استراتيجي</h3>
+                    <p>لسنا مجرد مورد برمجيات، نحن شريكك لعبور الفجوة الرقمية والمنافسة عالمياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>جاهز تطلع كل إمكانيات مصنعك؟</h2>
+        <p>يلا ننور النور ونشوف الحقيقة</p>
+        <a href="#contact" class="btn btn-secondary" style="color: var(--primary);">تواصل معنا</a>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 class="section-title">تواصل <span class="highlight">معنا</span></h2>
+            <div class="contact-content">
+                <div class="contact-form">
+                    <h3 style="text-align: right; color: var(--primary); margin-bottom: 1rem;">أرسل لنا رسالة</h3>
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label for="name">اسمك</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">اسم الشركة</label>
+                            <input type="text" id="company" name="company" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">رسالتك</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">أرسل الرسالة</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>معلومات التواصل</h3>
+                    
+                    <div class="contact-item">
+                        <strong>WhatsApp</strong>
+                        <a href="https://wa.me/201094430650" style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                            <span>📱</span> 01094430650
+                        </a>
+                    </div>
+                    <div class="contact-item">
+                        <strong>الموبايل</strong>
+                        <p>01011370390</p>
+                    </div>
+                    <div style="margin-top: 2rem; padding: 1.5rem; background: var(--primary); color: white; border-radius: 8px; text-align: center;">
+                        <p><strong>مستعد للخطوة التالية؟</strong></p>
+                        <p style="margin-top: 0.5rem;">دعنا نساعدك في رحلة التحول الرقمي</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201094430650" class="whatsapp-float" target="_blank" rel="noopener noreferrer" title="تواصل معنا عبر WhatsApp">
+        💬
+    </a>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Sha8al - For Smart Industry | جميع الحقوق محفوظة</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">منصة IoT للصناعة الذكية</p>
+    </footer>
+
+    <script>
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value;
+            const message = document.getElementById('message').value;
+            
+            // Create mailto link
+            const subject = `استفسار من ${company} - ${name}`;
+            const body = `الاسم: ${name}%0Aالشركة: ${company}%0Aالبريد: ${email}%0A%0ARسالة:%0A${message}`;
+            
+            window.location.href = `mailto:info@sh8al.com?subject=${encodeURIComponent(subject)}&body=${body}`;
+            
+            // Reset form
+            document.querySelector('form').reset();
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
